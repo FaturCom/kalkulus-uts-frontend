@@ -79,7 +79,7 @@ btnEkstrem.addEventListener("click", async () =>{
         return;
     }
     btnEkstrem.disabled = true;
-    document.getElementById("eks-result").textContent = "Loading...";
+    document.getElementById("ekstrem-result").textContent = "Loading...";
     const body = {
         fungsi: fungsi,
         variabel: variabel
