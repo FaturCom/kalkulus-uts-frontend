@@ -1,0 +1,113 @@
+/* CSS-only simple design for existing HTML */
+:root{
+  --bg1:#070b14;
+  --bg2:#0b1220;
+  --card:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.68);
+  --accent:#6ea8ff;
+  --accent2:#8b5cf6;
+  --shadow:0 12px 28px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(110,168,255,.20), transparent 60%),
+    radial-gradient(900px 520px at 90% 10%, rgba(139,92,246,.18), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  padding:28px 16px 40px;
+  max-width:980px;
+  margin-inline:auto;
+}
+
+h1{
+  margin:0 0 6px;
+  font-size:26px;
+  letter-spacing:.2px;
+}
+
+/* Biodata lines */
+body > p{
+  margin:0 0 6px;
+  color:var(--muted);
+  font-size:14px;
+}
+body > p:last-of-type{ margin-bottom:16px; }
+
+/* Section cards = each direct div under body */
+body > div{
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  padding:16px;
+  margin:12px 0;
+}
+
+body > div > h2{
+  margin:0 0 10px;
+  font-size:16px;
+}
+
+input{
+  width:100%;
+  margin:0 0 10px;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.18);
+  color:var(--text);
+  outline:none;
+}
+input::placeholder{ color:rgba(255,255,255,.45); }
+input:focus{
+  border-color:rgba(110,168,255,.55);
+  box-shadow:0 0 0 3px rgba(110,168,255,.15);
+}
+
+button{
+  width:100%;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:700;
+  letter-spacing:.2px;
+  background:linear-gradient(90deg, rgba(110,168,255,.92), rgba(139,92,246,.85));
+  box-shadow:0 10px 25px rgba(110,168,255,.12);
+}
+button:hover{ filter:brightness(1.04); }
+button:active{ transform:translateY(1px); }
+
+/* Result line (the last h2 in each section) */
+body > div > h2[id$="-result"]{
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(0,0,0,.12);
+  font-size:13px;
+  font-weight:650;
+  color:var(--text);
+  word-break:break-word;
+  min-height:40px;
+}
+
+@media (min-width: 820px){
+  /* 2-column layout for cards, without changing HTML */
+  body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    align-content:start;
+  }
+  h1, body > p{ grid-column:1 / -1; }
+  body > div{ margin:0; }
+}
